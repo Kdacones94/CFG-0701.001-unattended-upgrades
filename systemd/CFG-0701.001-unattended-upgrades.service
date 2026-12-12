@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0701.001 Idempotently configures Debian 13 unattended security upgrades and audits reboot-required state.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0701.001
+EnvironmentFile=-/etc/default/CFG-0701.001-unattended-upgrades
+ExecStart=/usr/local/sbin/CFG-0701.001-unattended-upgrades.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/apt/apt.conf.d /var/lib/apt /var/cache/apt /var/log/CFG-0701.001 /var/lib/CFG-0701.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

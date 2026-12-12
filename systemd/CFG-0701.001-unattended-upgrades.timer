@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for CFG-0701.001-unattended-upgrades
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

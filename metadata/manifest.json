@@ -1,0 +1,22 @@
+{
+  "id": "CFG-0701.001",
+  "name": "unattended-upgrades",
+  "submodule_dir": "submodules/CFG-0701.001-unattended-upgrades",
+  "repository": "https://github.com/Kdacones94/CFG-0701.001-unattended-upgrades.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Packages & Patching",
+  "action": "Configure",
+  "subsystem": "07",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "unattended-upgrades",
+    "apt-listchanges",
+    "apt",
+    "coreutils",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}
