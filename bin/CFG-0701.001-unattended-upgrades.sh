@@ -7,12 +7,13 @@
 # Description: Idempotently configures Debian 13 unattended security upgrades and audits reboot-required state.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0701.001"
 readonly ENV_FILE="/etc/default/CFG-0701.001-unattended-upgrades"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(unattended-upgrades apt-listchanges apt coreutils systemd)
 
 # --- Global Variables ---
